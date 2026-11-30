@@ -2,6 +2,10 @@
 
 A live AIOps platform that watches three independent applications, detects incidents, finds the likely cause, and fixes them with human approval. Built with **LangChain**, **LangGraph**, **FastAPI**, **SQLite** and **Server-Sent Events**, using any OpenAI-compatible LLM (OpenAI or Claude).
 
+[![AIOps ML dashboard with service metrics and recent incidents](docs/screenshots/overview-resolved.png)](docs/screenshots.md)
+
+[View all screenshots](docs/screenshots.md)
+
 ## How it works
 
 1. **Detect:** every 15 seconds by default the platform scrapes each service and flags anomalies (z-score, SLO breaches, model drift).
