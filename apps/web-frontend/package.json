@@ -1,0 +1,13 @@
+{
+  "name": "web-frontend",
+  "version": "2.4.0",
+  "description": "Independent Node.js Target Web Frontend for Vision Video Tracking (Port 8001).",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

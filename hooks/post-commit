@@ -1,0 +1,26 @@
+#!/bin/sh
+# Optional local git post-commit hook -> copies to .git/hooks/post-commit
+# Posts every commit (SHA, author, message, changed files) to AIOps_ML (:8000)
+# for live Change Correlation and README Doc-Drift notices.
+
+SHA=$(git rev-parse --short HEAD)
+AUTHOR=$(git log -1 --pretty=format:'%an')
+MSG=$(git log -1 --pretty=format:'%s')
+FILES=$(git diff-tree --no-commit-id --name-only -r HEAD | python -c 'import sys, json; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+STAT=$(git show --stat --oneline HEAD | tail -n 1)
+
+python -c "
+import json, urllib.request
+payload = json.dumps({
+    'sha': '''$SHA''',
+    'author': '''$AUTHOR''',
+    'message': '''$MSG''',
+    'files': $FILES,
+    'diff_stat': '''$STAT'''
+}).encode('utf-8')
+req = urllib.request.Request('http://127.0.0.1:8000/api/ingest/commit', data=payload, headers={'Content-Type': 'application/json'})
+try:
+    urllib.request.urlopen(req, timeout=2)
+except Exception:
+    pass
+"

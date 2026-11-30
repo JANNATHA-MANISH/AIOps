@@ -1,0 +1,20 @@
+[project]
+name = "aiops-ml"
+version = "1.0.0"
+description = "AIOps_ML local multi-port live workspace (managed with uv)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn>=0.32.0,<1.0.0",
+    "httpx>=0.27.0,<1.0.0",
+    "pydantic>=2.9.0,<3.0.0",
+    "langchain-core>=0.3.20,<1.0.0",
+    "langchain-openai>=0.2.10,<1.0.0",
+    "langgraph>=0.2.50,<1.0.0",
+    "fpdf2>=2.8.1,<3.0.0",
+    "ultralytics>=8.3.0,<9.0.0",
+    "pillow>=10.4.0,<12.0.0",
+]
+
+[tool.uv]
+package = false

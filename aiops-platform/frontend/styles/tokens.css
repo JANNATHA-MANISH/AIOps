@@ -1,0 +1,169 @@
+/* Design tokens. One semantic system, two hand-tuned themes.
+   Neutral surfaces carry the layout; color is reserved for meaning:
+   violet = brand, selection and AI actions; green = healthy, passed, resolved;
+   red = critical, failed, breached; orange = high severity; amber = warning,
+   drift, pending approval; blue = information and work in progress;
+   gray = suppressed, inactive, historical. Status is always paired with a
+   glyph shape and a word, never color alone. */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #09090b;          /* application background */
+  --sidebar-bg: #111114;      /* sidebar, a step lighter than the canvas */
+  --dot: rgba(255, 255, 255, 0.10); /* dotted canvas */
+  --title-brand: #a78bfa;     /* the AIOps title */
+  /* Identity colours: one per service, and accents for KPI and chart cards.
+     Deliberately away from the status hues (green, red, orange, amber). */
+  --acc-1: #38bdf8; --acc-2: #818cf8; --acc-3: #e879f9; --acc-4: #2dd4bf; --acc-5: #f472b6; --acc-6: #a3e635; --acc-7: #a78bfa;
+  --acc-tint: 15%;
+  --svc1-a: #2563eb; --svc1-b: #172554;
+  --svc2-a: #4f46e5; --svc2-b: #1e1b4b;
+  --svc3-a: #9333ea; --svc3-b: #3b0764;
+  --svc4-a: #b45309; --svc4-b: #3a1d05;
+  --svc5-a: #52525b; --svc5-b: #0b0b0d;
+  --svc6-a: #0f766e; --svc6-b: #042f2e;
+  /* Needs attention: dark maroon card. */
+  --attn-a: #4c0519; --attn-b: #1a0509; --attn-line: #7f1d3a;
+  --surface: #18181b;         /* panels and cards */
+  --surface-2: #131316;       /* inset areas, code */
+  --surface-raised: #1a1a1e;  /* tooltips, drawers, menus */
+  --hover: #1c1c20;
+  --press: #242429;
+  --ink: #f4f4f5;             /* primary text */
+  --ink-2: #a1a1aa;           /* secondary text */
+  --ink-3: #71717a;           /* muted metadata */
+  --line: #2b2b30;            /* borders */
+  --line-strong: #3f3f46;
+  --grid: #202024;            /* chart grid */
+  --inverse: #f4f4f5;
+  --on-inverse: #09090b;
+  --track: #232328;
+
+  --brand: #8b5cf6;           /* brand purple: fills, marks */
+  --brand-hover: #7c3aed;
+  --brand-text: #a78bfa;      /* accessible purple text on dark */
+  --brand-soft: rgba(139, 92, 246, 0.12);
+  --brand-border: rgba(139, 92, 246, 0.34);
+
+  --ok: #22c55e;       --ok-text: #4ade80;     --ok-soft: rgba(34, 197, 94, 0.10);    --ok-border: rgba(34, 197, 94, 0.30);
+  --danger: #ef4444;   --danger-text: #f87171; --danger-soft: rgba(239, 68, 68, 0.11); --danger-border: rgba(239, 68, 68, 0.34);
+  --high: #f97316;     --high-text: #fb923c;   --high-soft: rgba(249, 115, 22, 0.11); --high-border: rgba(249, 115, 22, 0.34);
+  --warn: #f59e0b;     --warn-text: #fbbf24;   --warn-soft: rgba(245, 158, 11, 0.10); --warn-border: rgba(245, 158, 11, 0.32);
+  --info: #60a5fa;     --info-text: #60a5fa;   --info-soft: rgba(96, 165, 250, 0.10); --info-border: rgba(96, 165, 250, 0.30);
+  --muted: #9ca3af;    --muted-text: #9ca3af;  --muted-soft: rgba(156, 163, 175, 0.09); --muted-border: rgba(156, 163, 175, 0.24);
+
+  /* Chart series: primary data is violet; comparison is gray or blue (dashed). */
+  --s1: #a78bfa;
+  --s2: #71717a;
+  --s3: #60a5fa;
+  --wash: rgba(139, 92, 246, 0.10);
+  --band: rgba(239, 68, 68, 0.08);
+  --band-line: rgba(239, 68, 68, 0.45);
+  --heat-0: #1a1a1e;
+  --heat-1: #8b5cf6;
+
+  --scrim: rgba(0, 0, 0, 0.62);
+  --shadow-overlay: 0 2px 6px rgba(0, 0, 0, 0.45), 0 18px 44px rgba(0, 0, 0, 0.6);
+  --focus: #a78bfa;
+  --scroll-thumb: rgba(161, 161, 170, 0.36);
+  --scroll-thumb-hover: rgba(167, 139, 250, 0.6);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #f6f6f7;
+  --sidebar-bg: #ebebef;
+  --dot: rgba(9, 9, 11, 0.12);
+  --title-brand: #5b21b6;
+  --acc-1: #0284c7; --acc-2: #4f46e5; --acc-3: #c026d3; --acc-4: #0d9488; --acc-5: #db2777; --acc-6: #65a30d; --acc-7: #7c3aed;
+  --acc-tint: 10%;
+  --svc1-a: #2563eb; --svc1-b: #2563eb;
+  --svc2-a: #4f46e5; --svc2-b: #4f46e5;
+  --svc3-a: #9333ea; --svc3-b: #9333ea;
+  --svc4-a: #b45309; --svc4-b: #b45309;
+  --svc5-a: #52525b; --svc5-b: #52525b;
+  --svc6-a: #0f766e; --svc6-b: #0f766e;
+  --surface: #ffffff;
+  --surface-2: #f8f8f9;
+  --surface-raised: #ffffff;
+  --hover: #f2f2f4;
+  --press: #e8e8ec;
+  --ink: #09090b;
+  --ink-2: #52525b;           /* 7.7:1 on white */
+  --ink-3: #71717a;
+  --line: #e4e4e7;
+  --line-strong: #d4d4d8;
+  --grid: #ededf0;
+  --inverse: #18181b;
+  --on-inverse: #ffffff;
+  --track: #ececef;
+
+  --brand: #7c3aed;
+  --brand-hover: #6d28d9;
+  --brand-text: #6d28d9;      /* 6.6:1 on white */
+  --brand-soft: rgba(124, 58, 237, 0.08);
+  --brand-border: rgba(124, 58, 237, 0.30);
+
+  --ok: #16a34a;       --ok-text: #15803d;     --ok-soft: rgba(22, 163, 74, 0.09);    --ok-border: rgba(22, 163, 74, 0.30);
+  --danger: #dc2626;   --danger-text: #b91c1c; --danger-soft: rgba(220, 38, 38, 0.08); --danger-border: rgba(220, 38, 38, 0.30);
+  --high: #ea580c;     --high-text: #c2410c;   --high-soft: rgba(234, 88, 12, 0.09);  --high-border: rgba(234, 88, 12, 0.30);
+  --warn: #d97706;     --warn-text: #b45309;   --warn-soft: rgba(217, 119, 6, 0.09);  --warn-border: rgba(217, 119, 6, 0.32);
+  --info: #2563eb;     --info-text: #1d4ed8;   --info-soft: rgba(37, 99, 235, 0.08);  --info-border: rgba(37, 99, 235, 0.28);
+  --muted: #6b7280;    --muted-text: #52525b;  --muted-soft: rgba(107, 114, 128, 0.08); --muted-border: rgba(107, 114, 128, 0.26);
+
+  --s1: #7c3aed;
+  --s2: #a1a1aa;
+  --s3: #2563eb;
+  --wash: rgba(124, 58, 237, 0.08);
+  --band: rgba(220, 38, 38, 0.06);
+  --band-line: rgba(220, 38, 38, 0.4);
+  --heat-0: #f4f4f6;
+  --heat-1: #7c3aed;
+
+  --scrim: rgba(9, 9, 11, 0.26);
+  --shadow-overlay: 0 1px 3px rgba(9, 9, 11, 0.08), 0 12px 32px rgba(9, 9, 11, 0.14);
+  --focus: #7c3aed;
+  --scroll-thumb: rgba(113, 113, 122, 0.34);
+  --scroll-thumb-hover: rgba(124, 58, 237, 0.5);
+}
+
+:root {
+  --font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-accent: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-script: "Pacifico", "Segoe Script", cursive;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Type scale (classic: 11 12 14 16 18 21 24 36 48) */
+  --fs-11: 11px;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-21: 21px;
+  --fs-24: 24px;
+  --fs-36: 36px;
+  --fs-48: 48px;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+
+  --r-panel: 16px;
+  --r-ctl: 10px;
+  --r-sm: 6px;
+
+  --sidebar: 264px;
+  --sidebar-collapsed: 68px;
+  --content-max: 1440px;
+  --gutter: 24px;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
