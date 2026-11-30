@@ -2,7 +2,9 @@
 
 A live AIOps platform that watches three independent applications, detects incidents, finds the likely cause, and fixes them with human approval. Built with **LangChain**, **LangGraph**, **FastAPI**, **SQLite** and **Server-Sent Events**, using any OpenAI-compatible LLM (OpenAI or Claude).
 
-## Screenshots
+## Introduction
+
+<a href="docs/screenshots/overview.png"><img src="docs/screenshots/overview.png" alt="AIOps architecture and live LangGraph incident workflow"></a>
 
 <table>
   <tr>
@@ -42,6 +44,13 @@ A live AIOps platform that watches three independent applications, detects incid
     </td>
   </tr>
 </table>
+
+### Sample incident reports
+
+The AIOps Assistant generated both PDFs for the same MLOps incident (`INC-1008`).
+
+- [Rollback action report (PDF)](docs/reports/inc-1008-action-report.pdf) covers the approved rollback, live telemetry, and the assistant Q&A while recovery was being verified.
+- [Verified resolution report (PDF)](docs/reports/inc-1008-resolution-report.pdf) shows the restored service, verification checks, and final incident timeline.
 
 ## How it works
 
