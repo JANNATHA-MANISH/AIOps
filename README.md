@@ -2,9 +2,46 @@
 
 A live AIOps platform that watches three independent applications, detects incidents, finds the likely cause, and fixes them with human approval. Built with **LangChain**, **LangGraph**, **FastAPI**, **SQLite** and **Server-Sent Events**, using any OpenAI-compatible LLM (OpenAI or Claude).
 
-[![AIOps ML dashboard with service metrics and recent incidents](docs/screenshots/overview-resolved.png)](docs/screenshots.md)
+## Screenshots
 
-[View all screenshots](docs/screenshots.md)
+<table>
+  <tr>
+    <td align="center">
+      <a href="docs/screenshots/overview-resolved.png"><img src="docs/screenshots/overview-resolved.png" width="140" alt="Dashboard with resolved incidents and service metrics"></a><br>
+      <sub>Overview</sub>
+    </td>
+    <td align="center">
+      <a href="docs/screenshots/overview-needs-attention.png"><img src="docs/screenshots/overview-needs-attention.png" width="140" alt="Dashboard highlighting an incident that needs attention"></a><br>
+      <sub>Needs attention</sub>
+    </td>
+    <td align="center">
+      <a href="docs/screenshots/incidents.png"><img src="docs/screenshots/incidents.png" width="140" alt="Incident timeline and list across the monitored services"></a><br>
+      <sub>Incidents</sub>
+    </td>
+    <td align="center">
+      <a href="docs/screenshots/orchestration.png"><img src="docs/screenshots/orchestration.png" width="140" alt="LangGraph agent workflow and incident replay"></a><br>
+      <sub>Orchestration</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="docs/screenshots/models.png"><img src="docs/screenshots/models.png" width="140" alt="Model quality, drift metrics, and the video tracking pipeline"></a><br>
+      <sub>Models</sub>
+    </td>
+    <td align="center">
+      <a href="docs/screenshots/assistant-query.png"><img src="docs/screenshots/assistant-query.png" width="140" alt="AIOps Assistant query for MLOps CPU and latency details"></a><br>
+      <sub>Assistant query</sub>
+    </td>
+    <td align="center">
+      <a href="docs/screenshots/assistant-response.png"><img src="docs/screenshots/assistant-response.png" width="140" alt="AIOps Assistant response about inference performance and service health"></a><br>
+      <sub>Assistant reply</sub>
+    </td>
+    <td align="center">
+      <a href="docs/screenshots/vision-detector.png"><img src="docs/screenshots/vision-detector.png" width="140" alt="Vision app showing a detected person and inference timings"></a><br>
+      <sub>Vision detector</sub>
+    </td>
+  </tr>
+</table>
 
 ## How it works
 
